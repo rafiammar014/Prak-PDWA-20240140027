@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMTI VALORANT CHAMPIONSHIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { 'val-red': '#ff4655', 'val-dark': '#0f1923', 'val-card': '#17252f' }, fontFamily: { 'teko': ['Teko', 'sans-serif'], 'mont': ['Montserrat', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="text-white font-mont bg-val-dark" id="bodyMain">
+
+<div id="preloader" class="fixed inset-0 z-50 bg-val-dark flex flex-col items-center justify-center transition-opacity duration-1000 pointer-events-none">
+        <h1 class="font-teko text-7xl text-white animate-glitch uppercase tracking-widest drop-shadow-2xl">MEMUAT <span class="text-val-red">ARENA...</span></h1>
+        <div class="w-64 h-1 bg-gray-800 mx-auto mt-6 overflow-hidden rounded">
+            <div class="h-full w-full bg-val-red animate-loading"></div>
+        </div>
+    </div>
+
+    <audio id="hoverSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    
+    <audio id="razeAudio" src="sound/fire-in-the-hole-made-with-Voicemod.mp3" preload="auto"></audio>
+    
+    <audio id="jettAudio1" src="sound/watch-this-jett-voice-line-made-with-Voicemod.mp3" preload="auto"></audio>
+    <audio id="jettAudio2" src="sound/jett-made-with-Voicemod.mp3" preload="auto"></audio>
+
+    <audio id="cypherAudio" src="https://assets.mixkit.co/active_storage/sfx/2573/2573-preview.mp3" preload="auto"></audio>
+    <audio id="omenAudio" src="https://assets.mixkit.co/active_storage/sfx/2574/2574-preview.mp3" preload="auto"></audio>
+
+    <div id="mouseTrail" class="fixed w-3 h-3 bg-val-red rounded-full pointer-events-none z-40 blur-[1px] transition-transform duration-75 ease-out transform -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_#ff4655]"></div>
+    <div id="mouseGlow" class="fixed w-10 h-10 bg-val-red/30 rounded-full pointer-events-none z-40 blur-[8px] transition-transform duration-200 ease-out transform -translate-x-1/2 -translate-y-1/2"></div>
+
+    <nav class="sticky top-0 z-40 bg-[#0f1923]/90 backdrop-blur-md border-b border-val-red shadow-[0_4px_15px_rgba(255,70,85,0.1)]">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center h-16">
+            <a href="index.html" class="font-teko text-3xl tracking-widest uppercase animate-glitch font-semibold text-white border-none outline-none focus:outline-none">KMTI <span class="text-val-red">ESPORTS</span></a>
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-val-red transition-colors interactable"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+            <div class="hidden md:flex space-x-6 text-xs font-bold uppercase tracking-wider items-center">
+                <a href="#beranda" class="hover:text-val-red transition-colors interactable">Beranda</a>
+                <a href="#tentang" class="hover:text-val-red transition-colors interactable">Tentang</a>
+                <a href="#agents" class="hover:text-val-red transition-colors interactable">Role</a>
+                <a href="#media" class="hover:text-val-red transition-colors interactable">Media</a>
+                <a href="register.html" class="text-val-red border border-val-red px-3 py-1.5 hover:bg-val-red hover:text-white hover:shadow-[0_0_10px_rgba(255,70,85,0.5)] transition-all interactable">Daftar Turnamen</a>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-val-dark border-t border-val-red/30 flex flex-col p-4 space-y-3 text-sm font-bold uppercase text-center shadow-xl">
+            <a href="#beranda" class="interactable">Beranda</a><a href="#tentang" class="interactable">Tentang</a><a href="#media" class="interactable">Media</a><a href="register.html" class="text-val-red interactable">Daftar</a>
+        </div>
+    </nav>
+
+    <header id="beranda" class="relative h-[85vh] flex items-center justify-center text-center overflow-hidden -mt-16">
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-80">
+            <source src="video/valorant-all-agents.3840x2160.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-val-dark z-10 pointer-events-none"></div>
+        <div class="relative z-20 px-4 flex flex-col items-center mt-12">
+            <span class="inline-block border border-val-red text-val-red px-4 py-1.5 text-xs font-bold tracking-[0.2em] mb-4 shadow-[0_0_10px_rgba(255,70,85,0.3)] bg-black/30 backdrop-blur-sm">TURNAMEN MAHASISWA TI 2026</span>
+            <h1 class="font-teko text-6xl md:text-[7rem] font-bold leading-none animate-glitch uppercase drop-shadow-xl">TI VALORANT</h1>
+            <h1 class="font-teko text-6xl md:text-[7rem] font-bold leading-none animate-glitch uppercase mb-4 drop-shadow-xl">CHAMPIONSHIP</h1>
+            <div class="mb-8 h-6 md:h-8"><p class="text-base md:text-lg typing-effect text-gray-200 font-medium">Buktikan Kejantanan Timmu di Arena Defy The Limits!</p></div>
+            <a href="register.html" class="bg-val-red text-white font-teko text-2xl md:text-3xl tracking-widest px-10 py-2.5 hover:bg-white hover:text-val-red transition-all shadow-[0_0_15px_rgba(255,70,85,0.4)] transform hover:-translate-y-1 interactable">DAFTAR SEKARANG</a>
+        </div>
+    </header>
+
+    <section class="w-full bg-black border-y border-val-red/30 py-8 relative z-20 shadow-[0_0_20px_rgba(255,70,85,0.1)]">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h3 class="font-teko text-2xl md:text-3xl text-val-red tracking-[0.2em] mb-4 drop-shadow-md">PENUTUPAN PROTOKOL PENDAFTARAN</h3>
+            <div class="flex justify-center items-center gap-3 md:gap-6 font-teko text-4xl md:text-6xl text-white">
+                <div class="bg-val-card border border-white/10 w-16 md:w-24 py-2 rounded shadow"><span id="days">00</span><span class="block text-[9px] md:text-xs text-gray-500 font-mont uppercase mt-1 tracking-widest">Hari</span></div><span class="text-val-red animate-pulse">:</span>
+                <div class="bg-val-card border border-white/10 w-16 md:w-24 py-2 rounded shadow"><span id="hours">00</span><span class="block text-[9px] md:text-xs text-gray-500 font-mont uppercase mt-1 tracking-widest">Jam</span></div><span class="text-val-red animate-pulse">:</span>
+                <div class="bg-val-card border border-white/10 w-16 md:w-24 py-2 rounded shadow"><span id="minutes">00</span><span class="block text-[9px] md:text-xs text-gray-500 font-mont uppercase mt-1 tracking-widest">Menit</span></div><span class="text-val-red animate-pulse">:</span>
+                <div class="bg-val-card border border-white/10 w-16 md:w-24 py-2 rounded shadow"><span id="seconds">00</span><span class="block text-[9px] md:text-xs text-gray-500 font-mont uppercase mt-1 tracking-widest">Detik</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-valorant-pattern relative w-full border-t border-white/5">
+        
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-black/60 to-transparent pointer-events-none z-0"></div>
+    
+        <main class="relative z-10 max-w-5xl mx-auto px-6 py-20 space-y-24">
+            
+            <section id="tentang">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Informasi Turnamen</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-7 bg-val-card border border-white/10 p-6 md:p-8 shadow transition-all relative group">
+                        <h3 class="font-teko text-3xl md:text-4xl text-val-red mb-3">Panggilan untuk Para Agen!</h3>
+                        <p class="text-gray-300 text-sm md:text-base text-justify">Siapkan strategi terbaikmu dan pastikan koneksi lancar. Turnamen ini terbuka untuk seluruh mahasiswa KMTI yang siap memperebutkan gelar juara dan hadiah eksklusif.</p>
+                    </div>
+                    <div class="md:col-span-5 flex flex-col gap-4">
+                        <div class="bg-val-card border-l-4 border-val-red p-4 hover:translate-x-2 transition-transform shadow"><span class="text-gray-400 text-[10px] font-bold uppercase tracking-widest block">Format</span><div class="text-xl md:text-2xl font-teko tracking-wider">Single Elimination</div></div>
+                        <div class="bg-val-card border-l-4 border-val-red p-4 hover:translate-x-2 transition-transform shadow"><span class="text-gray-400 text-[10px] font-bold uppercase tracking-widest block">Pemain</span><div class="text-xl md:text-2xl font-teko tracking-wider">5 Inti + 1 Cadangan</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="agents">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Kuasai Role-mu</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                </div>
+                <div class="bg-val-card border border-white/10 p-6 shadow-lg grid grid-cols-1 md:grid-cols-2 gap-8 items-center min-h-[250px]">
+                    <div class="flex flex-col gap-3">
+                        <button class="agent-btn w-full text-left px-5 py-3 border border-val-red bg-val-red/10 hover:bg-val-red hover:text-white transition-all font-teko text-2xl tracking-widest interactable" data-role="duelist">DUELIST</button>
+                        <button class="agent-btn w-full text-left px-5 py-3 border border-gray-700 hover:border-val-red hover:bg-val-red/20 transition-all font-teko text-2xl tracking-widest text-gray-400 interactable" data-role="sentinel">SENTINEL</button>
+                        <button class="agent-btn w-full text-left px-5 py-3 border border-gray-700 hover:border-val-red hover:bg-val-red/20 transition-all font-teko text-2xl tracking-widest text-gray-400 interactable" data-role="initiator">INITIATOR</button>
+                        <button class="agent-btn w-full text-left px-5 py-3 border border-gray-700 hover:border-val-red hover:bg-val-red/20 transition-all font-teko text-2xl tracking-widest text-gray-400 interactable" data-role="controller">CONTROLLER</button>
+                    </div>
+                    <div class="text-center md:text-left transition-opacity duration-300" id="roleDisplay">
+                        <h3 class="font-teko text-4xl text-val-red mb-2" id="roleTitle">DUELIST</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed" id="roleDesc">Garda terdepan tim. Bertugas mencari pertarungan pertama dan membuka jalan memasuki area pertahanan lawan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="map-ban">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Simulator Map Ban</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                    <p class="text-gray-400 mt-4 text-xs tracking-widest uppercase">Klik Peta Untuk Mengubah Status: <span class="text-val-red">BAN</span>, <span class="text-green-500">PICK</span>, atau NEUTRAL</p>
+                </div>
+                
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="map-item relative cursor-pointer overflow-hidden border border-white/10 rounded interactable" data-status="neutral">
+                        <img src="https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png" class="w-full h-24 object-cover" alt="Ascent">
+                        <span class="absolute bottom-1 left-2 font-teko text-2xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">ASCENT</span>
+                        <div class="map-overlay absolute inset-0 hidden items-center justify-center"><span class="map-icon font-teko text-4xl font-bold tracking-widest"></span></div>
+                    </div>
+                    <div class="map-item relative cursor-pointer overflow-hidden border border-white/10 rounded interactable" data-status="neutral">
+                        <img src="https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png" class="w-full h-24 object-cover" alt="Bind">
+                        <span class="absolute bottom-1 left-2 font-teko text-2xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">BIND</span>
+                        <div class="map-overlay absolute inset-0 hidden items-center justify-center"><span class="map-icon font-teko text-4xl font-bold tracking-widest"></span></div>
+                    </div>
+                    <div class="map-item relative cursor-pointer overflow-hidden border border-white/10 rounded interactable" data-status="neutral">
+                        <img src="https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png" class="w-full h-24 object-cover" alt="Lotus">
+                        <span class="absolute bottom-1 left-2 font-teko text-2xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">LOTUS</span>
+                        <div class="map-overlay absolute inset-0 hidden items-center justify-center"><span class="map-icon font-teko text-4xl font-bold tracking-widest"></span></div>
+                    </div>
+                    <div class="map-item relative cursor-pointer overflow-hidden border border-white/10 rounded interactable" data-status="neutral">
+                        <img src="https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/splash.png" class="w-full h-24 object-cover" alt="Icebox">
+                        <span class="absolute bottom-1 left-2 font-teko text-2xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">ICEBOX</span>
+                        <div class="map-overlay absolute inset-0 hidden items-center justify-center"><span class="map-icon font-teko text-4xl font-bold tracking-widest"></span></div>
+                    </div>
+                    <div class="map-item relative cursor-pointer overflow-hidden border border-white/10 rounded interactable" data-status="neutral">
+                        <img src="https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png" class="w-full h-24 object-cover" alt="Sunset">
+                        <span class="absolute bottom-1 left-2 font-teko text-2xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">SUNSET</span>
+                        <div class="map-overlay absolute inset-0 hidden items-center justify-center"><span class="map-icon font-teko text-4xl font-bold tracking-widest"></span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Tanya Jawab (FAQ)</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                </div>
+                <div class="space-y-3 max-w-3xl mx-auto">
+                    <div class="border border-white/10 bg-val-card rounded shadow overflow-hidden faq-box">
+                        <button class="w-full text-left px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors faq-toggle">
+                            <span class="font-bold text-sm tracking-wide text-gray-200">Apakah boleh membawa device sendiri?</span>
+                            <svg class="w-5 h-5 text-val-red transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="hidden px-5 pb-4 text-xs text-gray-400 leading-relaxed border-t border-white/5 pt-3 faq-content">
+                            Ya! Peserta diperbolehkan membawa mouse, keyboard, dan headset masing-masing agar bisa bermain dengan nyaman. PC dan Monitor disediakan panitia.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 bg-val-card rounded shadow overflow-hidden faq-box">
+                        <button class="w-full text-left px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors faq-toggle">
+                            <span class="font-bold text-sm tracking-wide text-gray-200">Apakah ada minimal rank?</span>
+                            <svg class="w-5 h-5 text-val-red transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="hidden px-5 pb-4 text-xs text-gray-400 leading-relaxed border-t border-white/5 pt-3 faq-content">
+                            Tidak ada batasan rank! Turnamen ini dibuka untuk semua rank mulai dari Iron hingga Radiant.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="media">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Media & Anthem</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-val-card border border-white/10 p-5 shadow-lg">
+                        <h3 class="font-teko text-2xl md:text-3xl text-center mb-4">Official Trailer</h3>
+                        <div class="aspect-video rounded overflow-hidden border border-black shadow-inner">
+                            <video id="videoTrailer" controls poster="image/superpower.jpg" class="w-full h-full object-cover">
+                                <source src="video/VALORANT Champions 2024 Anthem.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="bg-val-card border border-white/10 p-5 shadow-lg flex flex-col items-center justify-center text-center">
+                        <h3 class="font-teko text-2xl md:text-3xl mb-4">Champions 2024 Anthem</h3>
+                        <img src="image/song.jpeg" alt="Cover" class="w-32 h-32 object-cover rounded shadow-xl border border-white/10 mb-4">
+                        <p class="text-gray-400 text-xs font-semibold mb-4">SUPERPOWER ft. KISS OF LIFE</p>
+                        
+                        <div class="w-full max-w-[250px] bg-black/60 border border-white/20 rounded-full flex items-center px-4 py-2.5 gap-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                            <button id="playBtn" class="text-val-red hover:text-white transition-colors focus:outline-none transform active:scale-90">
+                                <svg id="playIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg id="pauseIcon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div class="flex-1 h-1.5 bg-gray-700 rounded-full overflow-hidden cursor-pointer group" id="progressContainer">
+                                <div id="progressBar" class="h-full bg-val-red w-0 group-hover:bg-white transition-colors relative"></div>
+                            </div>
+                            <span id="timeDisplay" class="text-[10px] font-mono text-gray-400 w-8 text-right tracking-tighter">0:00</span>
+                            <audio id="audioAnthem" class="hidden"><source src="video/SUPERPOWER ft. KISS OF LIFE and Mark Tuan (Official Music Video) __ VALORANT Champions 2024 Anthem [DX4BE9GmpH4].mp3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="galeri">
+                <div class="text-center mb-8">
+                    <h2 class="font-teko text-4xl md:text-5xl uppercase font-semibold tracking-wide">Kilas Balik Masters</h2>
+                    <div class="w-16 h-1 bg-val-red mx-auto mt-2 rounded shadow-[0_0_8px_rgba(255,70,85,0.6)]"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="group relative overflow-hidden rounded bg-val-card border border-white/10 hover:border-val-red transition-colors shadow">
+                        <img src="image/1000208941_0eab238f-f54a-4353-b8ee-b8be7a190445.avif" alt="Paper Rex" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                        <div class="absolute bottom-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent p-4 text-center transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            <span class="font-bold text-val-red tracking-wider uppercase text-sm">Paper Rex - Masters Toronto 2025</span>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded bg-val-card border border-white/10 hover:border-val-red transition-colors shadow">
+                        <img src="image/vct.jpeg" alt="Masters Bangkok" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                        <div class="absolute bottom-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent p-4 text-center transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            <span class="font-bold text-val-red tracking-wider uppercase text-sm">Valorant Masters TI 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="relative z-10 bg-black/40 backdrop-blur-md border-t border-val-red/30 text-center py-6 text-gray-500 text-xs tracking-widest font-bold uppercase mt-10">
+            <p>&copy; 2026 KMTI Esports. All rights reserved.</p>
+        </footer>
+        
+    </div> <script src="script.js"></script>
+    </div> <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="script.js"></script>
+    
+</body>
+</html>
+    
